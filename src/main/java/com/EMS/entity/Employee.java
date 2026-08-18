@@ -1,0 +1,28 @@
+package com.EMS.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import lombok.Data;
+
+@Entity
+@Data
+@Table(name="employee")
+public class Employee 
+{
+
+	@Id
+	@Email(message = "Enter valid email id")
+	@NotBlank(message = "Enter your email id")
+	private String email;
+	@NotBlank(message = "Enter ur Name.")
+	private String name;
+	@Positive(message = "Salary should be >= 0")
+	private double salary;
+	@NotBlank(message = "Enter ur Department.")
+	private String department;
+	
+}
